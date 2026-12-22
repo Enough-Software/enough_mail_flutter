@@ -1,3 +1,7 @@
+## [3.0.0] - (2026-12-22)
+- chore: update dependencies
+- chore: modernize code base
+
 ## [2.1.2] - (2025-08-19)
 - chore: update dependencies
 
