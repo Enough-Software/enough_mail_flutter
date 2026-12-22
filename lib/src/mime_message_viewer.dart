@@ -5,14 +5,13 @@ import 'package:enough_mail_html/enough_mail_html.dart';
 import 'package:enough_media/enough_media.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:logger/logger.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart' as launcher;
 
 import 'logger.dart';
 import 'mime_media_provider.dart';
-import 'progress_indicator.dart';
 
 /// Viewer for mime message contents
 class MimeMessageViewer extends StatelessWidget {
@@ -246,7 +245,7 @@ class _HtmlViewerState extends State<_HtmlMimeMessageViewer> {
     if (_isGenerating) {
       return const Padding(
         padding: EdgeInsets.all(8),
-        child: Center(child: PlatformProgressIndicator()),
+        child: Center(child: CircularProgressIndicator.adaptive()),
       );
     }
     if (widget.config.blockExternalImages != _wereExternalImagesBlocked) {
@@ -278,7 +277,7 @@ class _HtmlViewerState extends State<_HtmlMimeMessageViewer> {
           alignment: Alignment.topRight,
           child: Padding(
             padding: EdgeInsets.all(16),
-            child: PlatformProgressIndicator(),
+            child: CircularProgressIndicator.adaptive(),
           ),
         ),
     ],

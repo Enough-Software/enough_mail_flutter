@@ -1,13 +1,11 @@
 import 'package:enough_mail/enough_mail.dart';
 import 'package:enough_media/enough_media.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:logger/logger.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'logger.dart';
 import 'mime_message_viewer.dart';
-import 'progress_indicator.dart';
 
 /// Downloads the mime message contents if required
 /// before showing them within a [MimeMessageViewer].
@@ -51,7 +49,8 @@ class MimeMessageDownloader extends StatefulWidget {
     bool markAsSeen,
     List<MediaToptype>? includedInlineTypes,
     Duration? responseTimeout,
-  }) fetchMessageContents;
+  })
+  fetchMessageContents;
 
   /// The maximum size in bytes of messages that are fully downloaded.
   /// The defaults to `128*1024` / `128kb`.
@@ -117,7 +116,7 @@ class MimeMessageDownloader extends StatefulWidget {
   ///
   /// Usually this is a sign that the user might want to zoom in again.
   final void Function(InAppWebViewController controller, double zoomFactor)?
-      onZoomed;
+  onZoomed;
 
   /// Is notified about any errors that might occur
   final void Function(Object? exception, StackTrace? stackTrace)? onError;
@@ -125,7 +124,7 @@ class MimeMessageDownloader extends StatefulWidget {
   /// With a builder you can take over the rendering
   /// for certain messages or mime types.
   final Widget? Function(BuildContext context, MimeMessage mimeMessage)?
-      builder;
+  builder;
 
   /// Should the plain text be used instead of the HTML text?
   final bool preferPlainText;
@@ -162,9 +161,7 @@ class _MimeMessageDownloaderState extends State<MimeMessageDownloader> {
             case ConnectionState.active:
               return const Padding(
                 padding: EdgeInsets.all(8),
-                child: Center(
-                  child: PlatformProgressIndicator(),
-                ),
+                child: Center(child: CircularProgressIndicator.adaptive()),
               );
             case ConnectionState.done:
               if (snapshot.hasError) {
@@ -182,22 +179,22 @@ class _MimeMessageDownloaderState extends State<MimeMessageDownloader> {
   }
 
   Widget _buildMessageContent() => MimeMessageViewer(
-        mimeMessage: mimeMessage,
-        adjustHeight: widget.adjustHeight,
-        blockExternalImages: widget.blockExternalImages,
-        preferPlainText: widget.preferPlainText,
-        enableDarkMode: widget.enableDarkMode,
-        emptyMessageText: widget.emptyMessageText,
-        mailtoDelegate: widget.mailtoDelegate,
-        showMediaDelegate: widget.showMediaDelegate,
-        urlLauncherDelegate: widget.urlLauncherDelegate,
-        maxImageWidth: widget.maxImageWidth,
-        onWebViewCreated: widget.onWebViewCreated,
-        onZoomed: widget.onZoomed,
-        onError: widget.onError,
-        builder: widget.builder,
-        logger: widget.logger,
-      );
+    mimeMessage: mimeMessage,
+    adjustHeight: widget.adjustHeight,
+    blockExternalImages: widget.blockExternalImages,
+    preferPlainText: widget.preferPlainText,
+    enableDarkMode: widget.enableDarkMode,
+    emptyMessageText: widget.emptyMessageText,
+    mailtoDelegate: widget.mailtoDelegate,
+    showMediaDelegate: widget.showMediaDelegate,
+    urlLauncherDelegate: widget.urlLauncherDelegate,
+    maxImageWidth: widget.maxImageWidth,
+    onWebViewCreated: widget.onWebViewCreated,
+    onZoomed: widget.onZoomed,
+    onError: widget.onError,
+    builder: widget.builder,
+    logger: widget.logger,
+  );
 
   Future<MimeMessage> _downloadMessageContents() async {
     try {
